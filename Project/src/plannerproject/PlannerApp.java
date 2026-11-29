@@ -15,9 +15,8 @@ public class PlannerApp {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-        Session s = new Session();
-        StopWatch w = new StopWatch();
-        TotalTime t = new TotalTime();
+        PlannerGUI mygui = new PlannerGUI();
+        mygui.setVisible(true);
     }
     
 }
