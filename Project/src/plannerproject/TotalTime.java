@@ -10,7 +10,7 @@ package plannerproject;
  */
 public class TotalTime extends Planner {
     private int partDuration;
-    private int totalDuration = 0;
+    private int totalDuration;
 
     public TotalTime(String subject, String name, int partDuration) {
         super(subject, name);
@@ -32,7 +32,10 @@ public class TotalTime extends Planner {
     }
     
     public void totalDuration(){
-        totalDuration = totalDuration + partDuration;
+        totalDuration += partDuration;
+    }
+    public int getTotalDuration(){
+        return totalDuration;
     }
     
     public String printDetails(){

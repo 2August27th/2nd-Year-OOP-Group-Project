@@ -355,22 +355,27 @@ public class PlannerGUI extends javax.swing.JFrame {
                 tempSW.setHour2(Integer.parseInt(hour2TF.getText()));
                 tempSW.setMin1(Integer.parseInt(min1TF.getText()));
                 tempSW.setMin2(Integer.parseInt(min2TF.getText()));
-                bw.write(duration);
                 //tempSW.setDuration(durationTF.getText());
                 displayTA.setText("Study duration added\n"); 
                 displayTA.append(tempSW.printDetails()); 
                 study.add(tempSW);
                 count++;
+                bw.newLine();
+                bw.close();
             }else if(totaldurationRB.isSelected()){
                 TotalTime tempT = new TotalTime();
                 tempT.setSubject(subjectTF.getText());
+                bw.write(subjectTF.getText());
                 tempT.setName(nameTF.getText());
+                bw.write(nameTF.getText());
                 //tempT.setTime(timeTF.getText());
                 tempT.setPartDuration(Integer.parseInt(partdurationTF.getText()));
                 displayTA.setText("Total study duration added\n"); //setText() empies the TextArea and startes fresh with this txt
                 displayTA.append(tempT.printDetails()); //adds to any previous text in the TextArea
                 study.add(tempT);
                 count++;
+                bw.newLine();
+                bw.close();
             }
         }catch(IOException e){
             System.out.println("Error writing to file: "+e);
