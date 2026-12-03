@@ -12,8 +12,8 @@ public class Session extends Planner{
     private String topic;
     private String date;
 
-    public Session(String subject, String topic, String date, String time, int duration) {
-        super(subject, topic, date, time, duration);
+    public Session(String subject, String name, String topic, String date) {
+        super(subject, name);
         this.topic = topic;
         this.date = date;
     }
@@ -24,7 +24,7 @@ public class Session extends Planner{
     public String getTopic() {
         return topic;
     }
-    @Override
+
     public String getDate() {
         return date;
     }
@@ -32,9 +32,13 @@ public class Session extends Planner{
     public void setTopic(String topic) {
         this.topic = topic;
     }
-    @Override
+
     public void setDate(String date) {
         this.date = date;
+    }
+    @Override
+    public String printDetails(){
+        return super.printDetails() + "The topic is " + topic + " and the date is " + date;
     }
     
     

@@ -10,12 +10,12 @@ package plannerproject;
  */
 public class Planner {
     protected String subject;
-    protected String date;
+    protected String name;
     
 
-    public Planner(String subject, String topic, String date, String time, int duration) {
+    public Planner(String subject, String name) {
         this.subject = subject;
-        this.date = date;
+        this.name = name;
     }
 
     public Planner() {
@@ -25,11 +25,10 @@ public class Planner {
         this.subject = subject;
     }
 
-
-
-    public void setDate(String date) {
-        this.date = date;
+    public void setName(String name){
+        this.name = name;
     }
+
 
 
 
@@ -38,16 +37,11 @@ public class Planner {
     }
 
 
-
-    public String getDate() {
-        return date;
+    public String getName(){
+        return name;
     }
 
-
-
-    
-    
     public String printDetails(){
-        return "Study session details:";
+        return "Study session details: "  + "student name is " + name + ", the subject is " + subject;
     }
 }
