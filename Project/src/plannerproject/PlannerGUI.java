@@ -21,7 +21,7 @@ import java.io.IOException;
 public class PlannerGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PlannerGUI.class.getName());
-     ArrayList<Planner> study = new ArrayList<>();
+    ArrayList<Planner> study = new ArrayList<>();
     private int count;
     /**
      * Creates new form PlannerGUI
@@ -320,39 +320,60 @@ public class PlannerGUI extends javax.swing.JFrame {
 
     private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        if(sessionRB.isSelected()){
-            Session tempS = new Session();
-            tempS.setSubject(subjectTF.getText());
-            tempS.setName(nameTF.getText());
-            tempS.setTopic(topicTF.getText());
-            tempS.setDate(dateTF.getText());
-            displayTA.setText("Study Session added\n");
-            displayTA.append(tempS.printDetails());
-            study.add(tempS); 
-            count++;
-        }else if(stopwatchRB.isSelected()){
-            StopWatch tempSW = new StopWatch();
-            tempSW.setSubject(subjectTF.getText());
-            tempSW.setName(nameTF.getText());
-            tempSW.setHour1(Integer.parseInt(hour1TF.getText()));
-            tempSW.setHour2(Integer.parseInt(hour2TF.getText()));
-            tempSW.setMin1(Integer.parseInt(min1TF.getText()));
-            tempSW.setMin2(Integer.parseInt(min2TF.getText()));
-            //tempSW.setDuration(durationTF.getText());
-            displayTA.setText("Study duration added\n"); //setText() empies the TextArea and startes fresh with this txt
-            displayTA.append(tempSW.printDetails()); //adds to any previous text in the TextArea
-            study.add(tempSW);
-            count++;
-        }else if(totaldurationRB.isSelected()){
-            TotalTime tempT = new TotalTime();
-            tempT.setSubject(subjectTF.getText());
-            tempT.setName(nameTF.getText());
-            //tempT.setTime(timeTF.getText());
-            tempT.setPartDuration(Integer.parseInt(partdurationTF.getText()));
-            displayTA.setText("Total study duration added\n"); //setText() empies the TextArea and startes fresh with this txt
-            displayTA.append(tempT.printDetails()); //adds to any previous text in the TextArea
-            study.add(tempT);
-            count++;
+        File f;
+        FileWriter fw;
+        BufferedWriter bw;
+        try{
+            f = new File("StudyPlan.dat");
+            fw = new FileWriter(f, true);
+            bw = new BufferedWriter(fw);
+
+
+            if(sessionRB.isSelected()){
+                Session tempS = new Session();
+                tempS.setSubject(subjectTF.getText());
+                bw.write(subjectTF.getText());
+                tempS.setName(nameTF.getText());
+                bw.write(nameTF.getText());
+                tempS.setTopic(topicTF.getText());
+                bw.write(topicTF.getText());
+                tempS.setDate(dateTF.getText());
+                bw.write(dateTF.getText());
+                displayTA.setText("Study Session added\n");
+                displayTA.append(tempS.printDetails());
+                study.add(tempS); 
+                count++;
+                bw.newLine();
+                bw.close();
+            }else if(stopwatchRB.isSelected()){
+                StopWatch tempSW = new StopWatch();
+                tempSW.setSubject(subjectTF.getText());
+                bw.write(subjectTF.getText());
+                tempSW.setName(nameTF.getText());
+                bw.write(nameTF.getText());
+                tempSW.setHour1(Integer.parseInt(hour1TF.getText()));
+                tempSW.setHour2(Integer.parseInt(hour2TF.getText()));
+                tempSW.setMin1(Integer.parseInt(min1TF.getText()));
+                tempSW.setMin2(Integer.parseInt(min2TF.getText()));
+                bw.write(duration);
+                //tempSW.setDuration(durationTF.getText());
+                displayTA.setText("Study duration added\n"); 
+                displayTA.append(tempSW.printDetails()); 
+                study.add(tempSW);
+                count++;
+            }else if(totaldurationRB.isSelected()){
+                TotalTime tempT = new TotalTime();
+                tempT.setSubject(subjectTF.getText());
+                tempT.setName(nameTF.getText());
+                //tempT.setTime(timeTF.getText());
+                tempT.setPartDuration(Integer.parseInt(partdurationTF.getText()));
+                displayTA.setText("Total study duration added\n"); //setText() empies the TextArea and startes fresh with this txt
+                displayTA.append(tempT.printDetails()); //adds to any previous text in the TextArea
+                study.add(tempT);
+                count++;
+            }
+        }catch(IOException e){
+            System.out.println("Error writing to file: "+e);
         }
     }//GEN-LAST:event_addBTNActionPerformed
 
