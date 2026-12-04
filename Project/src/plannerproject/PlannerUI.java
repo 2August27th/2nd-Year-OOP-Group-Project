@@ -12,7 +12,7 @@ import javax.swing.JOptionPane;
  * @author colmm
  */
 public class PlannerUI {
-     ArrayList<Planner> study = new ArrayList<>(); //declared my array of objs
+    ArrayList<Planner> study = new ArrayList<>();
     private int count;
     
     public PlannerUI(){
@@ -36,7 +36,6 @@ public class PlannerUI {
     public void add(){
         int type = Integer.parseInt(  JOptionPane.showInputDialog(null, "Enter 1 to add Session, 2 to add StopWatch, 3 to add Total time, 4:search, 5:remove")  );
         if(type == 1){
-            //get relevant details
             Session tempS = new Session();
             tempS.setName(JOptionPane.showInputDialog(null, "Enter Student Name"));
             tempS.setSubject( JOptionPane.showInputDialog(null, "Enter Subject") );
@@ -47,6 +46,10 @@ public class PlannerUI {
             StopWatch tempSW = new StopWatch();
             tempSW.setName(JOptionPane.showInputDialog(null, "Enter Student Name"));
             tempSW.setSubject( JOptionPane.showInputDialog(null, "Enter Subject") );
+            tempSW.setHour1( Integer.parseInt(JOptionPane.showInputDialog(null, "Enter First Hour")) );
+            tempSW.setHour2( Integer.parseInt(JOptionPane.showInputDialog(null, "Enter Second Hour")) );
+            tempSW.setMin1( Integer.parseInt(JOptionPane.showInputDialog(null, "Enter First Minute")) );
+            tempSW.setMin2( Integer.parseInt(JOptionPane.showInputDialog(null, "Enter Second Minute")) );
             study.add(tempSW);
         }else if(type == 3){
             TotalTime tempT = new TotalTime();

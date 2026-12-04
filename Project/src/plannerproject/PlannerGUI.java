@@ -381,6 +381,7 @@ public class PlannerGUI extends javax.swing.JFrame {
                 }
                 displayTA.append(tempT.printDetails()); 
                 displayTA.append("\n" + overallTotal);
+                bw.write(overallTotal);
                 count++;
                 bw.newLine();
                 bw.close();
