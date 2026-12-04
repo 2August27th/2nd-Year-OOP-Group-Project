@@ -6,11 +6,14 @@ package plannerproject;
 
 
 import homepage.HomePageGUI;
+import java.io.BufferedReader;
 import java.util.ArrayList;
 import java.util.Iterator;
 import javax.swing.JOptionPane;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -23,6 +26,7 @@ public class PlannerGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PlannerGUI.class.getName());
     ArrayList<Planner> study = new ArrayList<>();
     private int count;
+    private String subject, name, topic, date;
     /**
      * Creates new form PlannerGUI
      */
@@ -323,22 +327,26 @@ public class PlannerGUI extends javax.swing.JFrame {
         File f;
         FileWriter fw;
         BufferedWriter bw;
+        subject = subjectTF.getText();
+        name = nameTF.getText();
+        topic = topicTF.getText();
+        date = dateTF.getText();
+
         try{
             f = new File("StudyPlan.dat");
             fw = new FileWriter(f, true);
             bw = new BufferedWriter(fw);
-
-
+         
             if(sessionRB.isSelected()){
                 Session tempS = new Session();
                 tempS.setSubject(subjectTF.getText());
-                bw.write(subjectTF.getText());
+                bw.write(subject+ ", ");
                 tempS.setName(nameTF.getText());
-                bw.write(nameTF.getText());
+                bw.write(name + ", ");
                 tempS.setTopic(topicTF.getText());
-                bw.write(topicTF.getText());
+                bw.write(topic + ", ");
                 tempS.setDate(dateTF.getText());
-                bw.write(dateTF.getText());
+                bw.write(date);
                 displayTA.setText("Study Session added\n");
                 displayTA.append(tempS.printDetails());
                 study.add(tempS); 
@@ -347,15 +355,14 @@ public class PlannerGUI extends javax.swing.JFrame {
                 bw.close();
             }else if(stopwatchRB.isSelected()){
                 StopWatch tempSW = new StopWatch();
-                tempSW.setSubject(subjectTF.getText());
-                bw.write(subjectTF.getText());
-                tempSW.setName(nameTF.getText());
-                bw.write(nameTF.getText());
+                tempSW.setSubject(subject);
+                bw.write(subject);
+                tempSW.setName(name);
+                bw.write(name);
                 tempSW.setHour1(Integer.parseInt(hour1TF.getText()));
                 tempSW.setHour2(Integer.parseInt(hour2TF.getText()));
                 tempSW.setMin1(Integer.parseInt(min1TF.getText()));
                 tempSW.setMin2(Integer.parseInt(min2TF.getText()));
-                //tempSW.setDuration(durationTF.getText());
                 displayTA.setText("Study duration added\n"); 
                 displayTA.append(tempSW.printDetails()); 
                 study.add(tempSW);
@@ -365,10 +372,9 @@ public class PlannerGUI extends javax.swing.JFrame {
             }else if(totaldurationRB.isSelected()){
                 TotalTime tempT = new TotalTime();
                 tempT.setSubject(subjectTF.getText());
-                bw.write(subjectTF.getText());
+                bw.write(subject);
                 tempT.setName(nameTF.getText());
-                bw.write(nameTF.getText());
-                //tempT.setTime(timeTF.getText());
+                bw.write(name);
                 tempT.setPartDuration(Integer.parseInt(partdurationTF.getText()));
                 displayTA.setText("Total study duration added\n");
                 study.add(tempT);
@@ -447,6 +453,35 @@ public class PlannerGUI extends javax.swing.JFrame {
 
     private void displayBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBTNActionPerformed
         // TODO add your handling code here:
+        File f;
+        FileReader fr;
+        BufferedReader br;
+        
+        try{
+            f = new File("StudyPlan.dat");
+            fr = new FileReader(f);
+            br = new BufferedReader(fr);
+            
+            subject = br.readLine();
+            name = br.readLine();
+            topic = br.readLine();
+            date = br.readLine();
+            
+            while(subject != null){
+                displayTA.append(subject+", "+name + ", " + topic + ", " + date);
+                subject = br.readLine();
+                name = br.readLine();
+                topic = br.readLine();
+                date = br.readLine();
+            }
+            br.close(); 
+            
+        }catch(FileNotFoundException fnf){
+            JOptionPane.showMessageDialog(null, "No file to write to: "+fnf);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(null, "Error reading from file: "+e);
+        }
+        
         Iterator <Planner> it = study.iterator();
         for(int i = 0; i < count; i++){
             while (it.hasNext()) {
@@ -468,7 +503,7 @@ public class PlannerGUI extends javax.swing.JFrame {
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
-        study.removeAll(study);
+        study.clear();
     }//GEN-LAST:event_deleteBTNActionPerformed
 
     private void dateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateTFActionPerformed
