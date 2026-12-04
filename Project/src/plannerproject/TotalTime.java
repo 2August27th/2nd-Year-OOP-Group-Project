@@ -37,7 +37,7 @@ public class TotalTime extends Planner {
     public int getTotalDuration(){
         return totalDuration;
     }
-    
+    @Override
     public String printDetails(){
         return super.printDetails() + "The total duration of your study is: " + totalDuration ;
     }

@@ -370,9 +370,17 @@ public class PlannerGUI extends javax.swing.JFrame {
                 bw.write(nameTF.getText());
                 //tempT.setTime(timeTF.getText());
                 tempT.setPartDuration(Integer.parseInt(partdurationTF.getText()));
-                displayTA.setText("Total study duration added\n"); //setText() empies the TextArea and startes fresh with this txt
-                displayTA.append(tempT.printDetails()); //adds to any previous text in the TextArea
+                displayTA.setText("Total study duration added\n");
                 study.add(tempT);
+                
+                int overallTotal = 0;
+                for (Planner p : study) {
+                    if (p instanceof TotalTime) {
+                        overallTotal += ((TotalTime) p).getTotalDuration();
+                    }
+                }
+                displayTA.append(tempT.printDetails()); 
+                displayTA.append("\n" + overallTotal);
                 count++;
                 bw.newLine();
                 bw.close();
