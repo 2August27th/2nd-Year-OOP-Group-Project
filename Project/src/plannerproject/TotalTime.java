@@ -9,33 +9,38 @@ package plannerproject;
  * @author colmm
  */
 public class TotalTime extends Planner {
-    private String time;
+    private int partDuration;
     private int totalDuration;
-
-    public TotalTime(String time, int totalDuration, String subject, String topic, String date) {
-        super(subject, topic, date, time, totalDuration);
-        this.time = time;
-        this.totalDuration = totalDuration;
+    //extends from the planner class to take subject and name
+    //the ai gemini was partly used in this class as I was having issues and couldn't find the answer online
+    public TotalTime(String subject, String name, int partDuration) {
+        super(subject, name);
+        this.partDuration = partDuration;
+        totalDuration();
     }
 
     public TotalTime() {
         
     }
 
-    public String getTime() {
-        return time;
+    public int getPartDuration() {
+        return partDuration;
     }
 
-    public int getTotalDuration() {
+    public void setPartDuration(int partDuration) {
+        this.partDuration = partDuration;
+        totalDuration();
+    }
+    
+    public void totalDuration(){
+        totalDuration += partDuration;
+    }
+    public int getTotalDuration(){
         return totalDuration;
     }
-
-    public void setTime(String time) {
-        this.time = time;
-    }
-
-    public void setTotalDuration(int totalDuration) {
-        this.totalDuration = totalDuration;
+    @Override
+    public String printDetails(){
+        return super.printDetails() + "The total duration of your study is: ";
     }
     
     

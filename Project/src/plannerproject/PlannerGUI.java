@@ -6,8 +6,20 @@ package plannerproject;
 
 
 import homepage.HomePageGUI;
-import lgapapp.LGaPUI;
 import assignmentmanager.AssignmentMenu;
+import lgapapp.LGaPUI;
+
+import java.io.BufferedReader;
+import java.util.ArrayList;
+import java.util.Iterator;
+import javax.swing.JOptionPane;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
 /**
  *
  * @author colmm
@@ -15,12 +27,29 @@ import assignmentmanager.AssignmentMenu;
 public class PlannerGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PlannerGUI.class.getName());
-
+    ArrayList<Planner> study = new ArrayList<>();
+    private int count;
+    private String subject, name, topic, date;
     /**
      * Creates new form PlannerGUI
      */
     public PlannerGUI() {
         initComponents();
+        topicLBL.setVisible(false);
+        topicTF.setVisible(false);
+        partdurationLBL.setVisible(false);
+        partdurationTF.setVisible(false);
+        hour1LBL.setVisible(false);
+        hour1TF.setVisible(false);
+        hour2LBL.setVisible(false);
+        hour2TF.setVisible(false);
+        min1LBL.setVisible(false);
+        min1TF.setVisible(false);
+        min2LBL.setVisible(false);
+        min2TF.setVisible(false);
+        dateLBL.setVisible(false);
+        dateTF.setVisible(false);
+        study = new ArrayList<>();
     }
 
     /**
@@ -35,7 +64,7 @@ public class PlannerGUI extends javax.swing.JFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         studyplannerLBL = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        displayTA = new javax.swing.JTextArea();
         subjectLBL = new javax.swing.JLabel();
         subjectTF = new javax.swing.JTextField();
         nameLBL = new javax.swing.JLabel();
@@ -47,54 +76,87 @@ public class PlannerGUI extends javax.swing.JFrame {
         topicTF = new javax.swing.JTextField();
         dateLBL = new javax.swing.JLabel();
         dateTF = new javax.swing.JTextField();
-        timeLBL = new javax.swing.JLabel();
-        durationLBL = new javax.swing.JLabel();
-        timeTF = new javax.swing.JTextField();
-        durationTF = new javax.swing.JTextField();
-        totaldurationLBL = new javax.swing.JLabel();
-        totaldurationTF = new javax.swing.JTextField();
+        partdurationLBL = new javax.swing.JLabel();
+        partdurationTF = new javax.swing.JTextField();
         homeBTN = new javax.swing.JButton();
         lgapBTN = new javax.swing.JButton();
         assignmentmanagerBTN = new javax.swing.JButton();
+        addBTN = new javax.swing.JButton();
+        displayBTN = new javax.swing.JButton();
+        searchBTN = new javax.swing.JButton();
+        deleteBTN = new javax.swing.JButton();
+        hour1LBL = new javax.swing.JLabel();
+        hour1TF = new javax.swing.JTextField();
+        min1LBL = new javax.swing.JLabel();
+        min1TF = new javax.swing.JTextField();
+        hour2LBL = new javax.swing.JLabel();
+        hour2TF = new javax.swing.JTextField();
+        min2LBL = new javax.swing.JLabel();
+        min2TF = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         studyplannerLBL.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         studyplannerLBL.setText("Study Planner");
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        displayTA.setColumns(20);
+        displayTA.setRows(5);
+        jScrollPane1.setViewportView(displayTA);
 
         subjectLBL.setText("Subject");
+
+        subjectTF.addActionListener(this::subjectTFActionPerformed);
 
         nameLBL.setText("Name");
 
         buttonGroup1.add(sessionRB);
         sessionRB.setText("Session");
+        sessionRB.addActionListener(this::sessionRBActionPerformed);
 
+        buttonGroup1.add(stopwatchRB);
         stopwatchRB.setText("Stop Watch");
+        stopwatchRB.addActionListener(this::stopwatchRBActionPerformed);
 
+        buttonGroup1.add(totaldurationRB);
         totaldurationRB.setText("Total Duration");
+        totaldurationRB.addActionListener(this::totaldurationRBActionPerformed);
 
         topicLBL.setText("Topic");
 
         dateLBL.setText("Date");
 
-        timeLBL.setText("Time");
+        dateTF.addActionListener(this::dateTFActionPerformed);
 
-        durationLBL.setText("Duration");
+        partdurationLBL.setText("Study duration (in hours)");
 
-        totaldurationLBL.setText("Total Duration");
+        partdurationTF.addActionListener(this::partdurationTFActionPerformed);
 
-        homeBTN.setText("Home");
+        homeBTN.setText("🏠︎");
         homeBTN.addActionListener(this::homeBTNActionPerformed);
 
         lgapBTN.setText("Learning Goals and Progress");
-        lgapBTN.addActionListener(this::lgapBTNActionPerformed);
 
         assignmentmanagerBTN.setText("Assignment Manager");
-        assignmentmanagerBTN.addActionListener(this::assignmentmanagerBTNActionPerformed);
+
+        addBTN.setText("Add");
+        addBTN.addActionListener(this::addBTNActionPerformed);
+
+        displayBTN.setText("Display");
+        displayBTN.addActionListener(this::displayBTNActionPerformed);
+
+        searchBTN.setText("Search");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
+
+        deleteBTN.setText("Delete");
+        deleteBTN.addActionListener(this::deleteBTNActionPerformed);
+
+        hour1LBL.setText("Hour 1");
+
+        min1LBL.setText("Min 1");
+
+        hour2LBL.setText("Hour 2");
+
+        min2LBL.setText("Min 2");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -103,105 +165,154 @@ public class PlannerGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(dateLBL)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(totaldurationLBL)
-                                    .addComponent(durationLBL)
-                                    .addComponent(timeLBL))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(timeTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(durationTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(totaldurationTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(111, 111, 111)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(sessionRB)
-                                .addGap(18, 18, 18)
-                                .addComponent(stopwatchRB)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(totaldurationRB))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(dateLBL)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(topicLBL)
+                                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addComponent(homeBTN))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(topicLBL)
-                                .addGap(28, 28, 28)
-                                .addComponent(topicTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(subjectLBL)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(subjectTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(layout.createSequentialGroup()
-                                    .addComponent(nameLBL)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(dateTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(74, 74, 74)
-                        .addComponent(homeBTN)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(hour2LBL)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(hour2TF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(min2LBL)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(min2TF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(hour1LBL)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(hour1TF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(min1LBL)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(min1TF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(subjectLBL)
+                                            .addComponent(nameLBL))
+                                        .addGap(18, 18, 18)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(subjectTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(topicTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(dateTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(0, 0, Short.MAX_VALUE)))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(35, 35, 35)
-                                .addComponent(studyplannerLBL))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(35, 35, 35)
+                                        .addComponent(studyplannerLBL))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(lgapBTN)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(assignmentmanagerBTN)))
+                                .addGap(0, 74, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(stopwatchRB)
+                                    .addComponent(totaldurationRB)
+                                    .addComponent(sessionRB))
+                                .addContainerGap())))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lgapBTN)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(assignmentmanagerBTN)))
-                        .addGap(0, 12, Short.MAX_VALUE))))
+                                .addGap(122, 122, 122)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(addBTN)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                                        .addComponent(displayBTN))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(searchBTN)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(deleteBTN)))
+                                .addGap(66, 66, 66))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(partdurationLBL)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(partdurationTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(25, 25, 25))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(13, 13, 13)
-                .addComponent(studyplannerLBL)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(13, 13, 13)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(studyplannerLBL)
+                            .addComponent(subjectLBL)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(subjectTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(subjectTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(subjectLBL)
                     .addComponent(homeBTN)
                     .addComponent(lgapBTN)
-                    .addComponent(assignmentmanagerBTN))
+                    .addComponent(assignmentmanagerBTN)
+                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nameLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(topicTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(topicLBL))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(nameLBL)
-                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(topicLBL)
-                    .addComponent(topicTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(14, 14, 14)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(sessionRB, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(totaldurationRB)
-                        .addComponent(dateLBL)
+                    .addComponent(dateLBL)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(dateTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(stopwatchRB)))
+                        .addGap(6, 6, 6)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1)
-                        .addGap(27, 27, 27))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(17, 41, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(timeLBL, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(timeTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(durationLBL, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(durationTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(3, 3, 3)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(totaldurationLBL)
-                            .addComponent(totaldurationTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(32, 32, 32))))
+                            .addComponent(hour1LBL)
+                            .addComponent(hour1TF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(min1LBL)
+                            .addComponent(min1TF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(hour2LBL)
+                            .addComponent(hour2TF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(min2LBL)
+                            .addComponent(min2TF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(77, 77, 77)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(addBTN)
+                                    .addComponent(displayBTN))
+                                .addGap(30, 30, 30)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(searchBTN)
+                                    .addComponent(deleteBTN)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(19, 19, 19)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(partdurationLBL)
+                                    .addComponent(partdurationTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(sessionRB)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(stopwatchRB)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(totaldurationRB)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         pack();
@@ -216,23 +327,207 @@ public class PlannerGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_homeBTNActionPerformed
 
-    private void lgapBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lgapBTNActionPerformed
+    private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        new LGaPUI().setVisible(true);
-        
-        this.setVisible(false);
-        System.out.println("closed");
-        this.dispose();
-    }//GEN-LAST:event_lgapBTNActionPerformed
+        File f;
+        FileWriter fw;
+        BufferedWriter bw;
+        subject = subjectTF.getText();
+        name = nameTF.getText();
+        topic = topicTF.getText();
+        date = dateTF.getText();
 
-    private void assignmentmanagerBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignmentmanagerBTNActionPerformed
+        try{
+            f = new File("StudyPlan.dat");
+            fw = new FileWriter(f, true);
+            bw = new BufferedWriter(fw);
+         
+            if(sessionRB.isSelected()){
+                Session tempS = new Session();
+                tempS.setSubject(subjectTF.getText());
+                bw.write(subject+ ", ");
+                tempS.setName(nameTF.getText());
+                bw.write(name + ", ");
+                tempS.setTopic(topicTF.getText());
+                bw.write(topic + ", ");
+                tempS.setDate(dateTF.getText());
+                bw.write(date);
+                displayTA.setText("Study Session added\n");
+                displayTA.append(tempS.printDetails());
+                study.add(tempS); 
+                count++;
+                bw.newLine();
+                bw.close();
+            }else if(stopwatchRB.isSelected()){
+                StopWatch tempSW = new StopWatch();
+                tempSW.setSubject(subject);
+                bw.write(subject);
+                tempSW.setName(name);
+                bw.write(name);
+                tempSW.setHour1(Integer.parseInt(hour1TF.getText()));
+                tempSW.setHour2(Integer.parseInt(hour2TF.getText()));
+                tempSW.setMin1(Integer.parseInt(min1TF.getText()));
+                tempSW.setMin2(Integer.parseInt(min2TF.getText()));
+                displayTA.setText("Study duration added\n"); 
+                displayTA.append(tempSW.printDetails()); 
+                study.add(tempSW);
+                count++;
+                bw.newLine();
+                bw.close();
+            }else if(totaldurationRB.isSelected()){
+                TotalTime tempT = new TotalTime();
+                tempT.setSubject(subjectTF.getText());
+                bw.write(subject);
+                tempT.setName(nameTF.getText());
+                bw.write(name);
+                tempT.setPartDuration(Integer.parseInt(partdurationTF.getText()));
+                displayTA.setText("Total study duration added\n");
+                study.add(tempT);
+                
+                int overallTotal = 0;
+                for (Planner p : study) {
+                    if (p instanceof TotalTime) {
+                        overallTotal += ((TotalTime) p).getTotalDuration();
+                    }
+                }
+                displayTA.append(tempT.printDetails()); 
+                displayTA.append("\n" + overallTotal);
+                bw.write(overallTotal);
+                count++;
+                bw.newLine();
+                bw.close();
+            }
+        }catch(IOException e){
+            System.out.println("Error writing to file: "+e);
+        }
+    }//GEN-LAST:event_addBTNActionPerformed
+
+    private void sessionRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sessionRBActionPerformed
         // TODO add your handling code here:
-        new AssignmentMenu().setVisible(true);
+        topicLBL.setVisible(true);
+        topicTF.setVisible(true);
+        dateLBL.setVisible(true);
+        dateTF.setVisible(true);
+        partdurationLBL.setVisible(false);
+        partdurationTF.setVisible(false);
+        hour1LBL.setVisible(false);
+        hour1TF.setVisible(false);
+        hour2LBL.setVisible(false);
+        hour2TF.setVisible(false);
+        min1LBL.setVisible(false);
+        min1TF.setVisible(false);
+        min2LBL.setVisible(false);
+        min2TF.setVisible(false);
+    }//GEN-LAST:event_sessionRBActionPerformed
+
+    private void stopwatchRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_stopwatchRBActionPerformed
+        // TODO add your handling code here:
+        topicLBL.setVisible(false);
+        topicTF.setVisible(false);
+        dateLBL.setVisible(false);
+        dateTF.setVisible(false);
+        partdurationLBL.setVisible(false);
+        partdurationTF.setVisible(false);
+        hour1LBL.setVisible(true);
+        hour1TF.setVisible(true);
+        hour2LBL.setVisible(true);
+        hour2TF.setVisible(true);
+        min1LBL.setVisible(true);
+        min1TF.setVisible(true);
+        min2LBL.setVisible(true);
+        min2TF.setVisible(true);
+    }//GEN-LAST:event_stopwatchRBActionPerformed
+
+    private void totaldurationRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_totaldurationRBActionPerformed
+        // TODO add your handling code here:
+        topicLBL.setVisible(false);
+        topicTF.setVisible(false);
+        dateLBL.setVisible(false);
+        dateTF.setVisible(false);
+        partdurationLBL.setVisible(true);
+        partdurationTF.setVisible(true);
+        hour1LBL.setVisible(false);
+        hour1TF.setVisible(false);
+        hour2LBL.setVisible(false);
+        hour2TF.setVisible(false);
+        min1LBL.setVisible(false);
+        min1TF.setVisible(false);
+        min2LBL.setVisible(false);
+        min2TF.setVisible(false);
+    }//GEN-LAST:event_totaldurationRBActionPerformed
+
+    private void displayBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBTNActionPerformed
+        // TODO add your handling code here:
+        File f;
+        FileReader fr;
+        BufferedReader br;
         
-        this.setVisible(false);
-        System.out.println("closed");
-        this.dispose();
-    }//GEN-LAST:event_assignmentmanagerBTNActionPerformed
+        try{
+            f = new File("StudyPlan.dat");
+            fr = new FileReader(f);
+            br = new BufferedReader(fr);
+            
+            subject = br.readLine();
+            name = br.readLine();
+            topic = br.readLine();
+            date = br.readLine();
+            
+            while(subject != null){
+                displayTA.append(subject+", "+name + ", " + topic + ", " + date);
+                subject = br.readLine();
+                name = br.readLine();
+                topic = br.readLine();
+                date = br.readLine();
+            }
+            br.close(); 
+            
+        }catch(FileNotFoundException fnf){
+            JOptionPane.showMessageDialog(null, "No file to write to: "+fnf);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(null, "Error reading from file: "+e);
+        }
+        
+        Iterator <Planner> it = study.iterator();
+        for(int i = 0; i < count; i++){
+            while (it.hasNext()) {
+            Planner tempP = it.next();
+            displayTA.setText(tempP.printDetails());
+            }
+        }
+    }//GEN-LAST:event_displayBTNActionPerformed
+
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+        // TODO add your handling code here:
+        String search = JOptionPane.showInputDialog(null, "Please enter a subject to search");
+        for(Planner p : study){
+            if(p.getSubject().equals(search)){
+                JOptionPane.showMessageDialog(null, p.printDetails());
+            }
+        }
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
+        // TODO add your handling code here:
+        study.clear();
+        count =0;
+        
+        try (FileWriter fw = new FileWriter("StudyPlan.dat", false)) {
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error clearing file: " + e);
+        }
+    }//GEN-LAST:event_deleteBTNActionPerformed
+
+    private void dateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dateTFActionPerformed
+
+    private void subjectTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_subjectTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_subjectTFActionPerformed
+
+    private void partdurationTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_partdurationTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_partdurationTFActionPerformed
 
     /**
      * @param args the command line arguments
@@ -266,29 +561,37 @@ public class PlannerGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton addBTN;
     private javax.swing.JButton assignmentmanagerBTN;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JLabel dateLBL;
     private javax.swing.JTextField dateTF;
-    private javax.swing.JLabel durationLBL;
-    private javax.swing.JTextField durationTF;
+    private javax.swing.JButton deleteBTN;
+    private javax.swing.JButton displayBTN;
+    private javax.swing.JTextArea displayTA;
     private javax.swing.JButton homeBTN;
+    private javax.swing.JLabel hour1LBL;
+    private javax.swing.JTextField hour1TF;
+    private javax.swing.JLabel hour2LBL;
+    private javax.swing.JTextField hour2TF;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JButton lgapBTN;
+    private javax.swing.JLabel min1LBL;
+    private javax.swing.JTextField min1TF;
+    private javax.swing.JLabel min2LBL;
+    private javax.swing.JTextField min2TF;
     private javax.swing.JLabel nameLBL;
     private javax.swing.JTextField nameTF;
+    private javax.swing.JLabel partdurationLBL;
+    private javax.swing.JTextField partdurationTF;
+    private javax.swing.JButton searchBTN;
     private javax.swing.JRadioButton sessionRB;
     private javax.swing.JRadioButton stopwatchRB;
     private javax.swing.JLabel studyplannerLBL;
     private javax.swing.JLabel subjectLBL;
     private javax.swing.JTextField subjectTF;
-    private javax.swing.JLabel timeLBL;
-    private javax.swing.JTextField timeTF;
     private javax.swing.JLabel topicLBL;
     private javax.swing.JTextField topicTF;
-    private javax.swing.JLabel totaldurationLBL;
     private javax.swing.JRadioButton totaldurationRB;
-    private javax.swing.JTextField totaldurationTF;
     // End of variables declaration//GEN-END:variables
 }

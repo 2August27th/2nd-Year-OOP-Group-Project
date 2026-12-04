@@ -6,6 +6,7 @@ package homepage;
 
 import plannerproject.PlannerGUI;
 import assignmentmanager.AssignmentMenu;
+import java.awt.Color;
 import lgapapp.LGaPUI;
 
 /**
@@ -21,6 +22,7 @@ public class HomePageGUI extends javax.swing.JFrame {
      */
     public HomePageGUI() {
         initComponents();
+        this.getContentPane().setBackground(Color.red);
     }
 
     /**
@@ -36,6 +38,10 @@ public class HomePageGUI extends javax.swing.JFrame {
         lgapBTN = new javax.swing.JButton();
         studyplannerBTN = new javax.swing.JButton();
         assignmentmanagerBTN = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        exitBTN = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,6 +57,15 @@ public class HomePageGUI extends javax.swing.JFrame {
         assignmentmanagerBTN.setText("Assignment Manager");
         assignmentmanagerBTN.addActionListener(this::assignmentmanagerBTNActionPerformed);
 
+        jLabel1.setText("Colm Morley");
+
+        exitBTN.setText("Exit");
+        exitBTN.addActionListener(this::exitBTNActionPerformed);
+
+        jLabel2.setText("Alex Sharma");
+
+        jLabel3.setText("Stanley Uchendu");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -58,17 +73,29 @@ public class HomePageGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(112, 112, 112)
-                        .addComponent(lgapBTN))
+                        .addGap(170, 170, 170)
+                        .addComponent(exitBTN))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(128, 128, 128)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(studyplannerBTN)
-                            .addComponent(studentsphereLBL)))
+                        .addGap(27, 27, 27)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(64, 64, 64)
+                                .addComponent(studyplannerBTN))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel3)
+                                    .addComponent(jLabel2))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lgapBTN)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(9, 9, 9)
+                                        .addComponent(assignmentmanagerBTN))))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(123, 123, 123)
-                        .addComponent(assignmentmanagerBTN)))
-                .addContainerGap(160, Short.MAX_VALUE))
+                        .addGap(146, 146, 146)
+                        .addComponent(studentsphereLBL)))
+                .addContainerGap(139, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -76,12 +103,20 @@ public class HomePageGUI extends javax.swing.JFrame {
                 .addGap(25, 25, 25)
                 .addComponent(studentsphereLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lgapBTN)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lgapBTN)
+                    .addComponent(jLabel3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(studyplannerBTN)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(studyplannerBTN)
+                    .addComponent(jLabel1))
                 .addGap(18, 18, 18)
-                .addComponent(assignmentmanagerBTN)
-                .addContainerGap(145, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(assignmentmanagerBTN)
+                    .addComponent(jLabel2))
+                .addGap(18, 18, 18)
+                .addComponent(exitBTN)
+                .addContainerGap(104, Short.MAX_VALUE))
         );
 
         pack();
@@ -117,6 +152,11 @@ public class HomePageGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_assignmentmanagerBTNActionPerformed
 
+    private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_exitBTNActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -148,6 +188,10 @@ public class HomePageGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton assignmentmanagerBTN;
+    private javax.swing.JButton exitBTN;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JButton lgapBTN;
     private javax.swing.JLabel studentsphereLBL;
     private javax.swing.JButton studyplannerBTN;

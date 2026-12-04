@@ -5,14 +5,14 @@
  */
 package assignmentmanager;
 
-import homepage.HomePageGUI;
-
 /**
  *
  * @author Alex Sharma
  */
 public class AssignmentMenu extends javax.swing.JFrame {
-
+    
+    public static DeadlineTracker tracker = new DeadlineTracker();
+    
     /**
      * Creates new form swingTwo
      */
@@ -109,7 +109,6 @@ public class AssignmentMenu extends javax.swing.JFrame {
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
     // open the dashboard and close this menu
-    new HomePageGUI().setVisible(true);
     this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 

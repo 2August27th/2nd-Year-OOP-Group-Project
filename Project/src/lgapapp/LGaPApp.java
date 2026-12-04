@@ -6,7 +6,7 @@ package lgapapp;
 
 /**
  *
- * @author ssjbj
+ * @author StanleyU
  */
 public class LGaPApp {
 
@@ -15,6 +15,9 @@ public class LGaPApp {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        LGaPUI ui = new LGaPUI();
+        
+        ui.setVisible(true);
     }
     
 }
