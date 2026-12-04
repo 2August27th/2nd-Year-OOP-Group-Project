@@ -11,7 +11,7 @@ package plannerproject;
 public class Session extends Planner{
     private String topic;
     private String date;
-
+    //extends from the planner class to take subject and name
     public Session(String subject, String name, String topic, String date) {
         super(subject, name);
         this.topic = topic;

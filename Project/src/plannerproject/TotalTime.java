@@ -11,7 +11,8 @@ package plannerproject;
 public class TotalTime extends Planner {
     private int partDuration;
     private int totalDuration;
-
+    //extends from the planner class to take subject and name
+    //the ai gemini was partly used in this class as I was having issues and couldn't find the answer online
     public TotalTime(String subject, String name, int partDuration) {
         super(subject, name);
         this.partDuration = partDuration;

@@ -6,6 +6,9 @@ package plannerproject;
 
 
 import homepage.HomePageGUI;
+import assignmentmanager.AssignmentMenu;
+import lgAPaap.LGaP;
+
 import java.io.BufferedReader;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -110,9 +113,11 @@ public class PlannerGUI extends javax.swing.JFrame {
         sessionRB.setText("Session");
         sessionRB.addActionListener(this::sessionRBActionPerformed);
 
+        buttonGroup1.add(stopwatchRB);
         stopwatchRB.setText("Stop Watch");
         stopwatchRB.addActionListener(this::stopwatchRBActionPerformed);
 
+        buttonGroup1.add(totaldurationRB);
         totaldurationRB.setText("Total Duration");
         totaldurationRB.addActionListener(this::totaldurationRBActionPerformed);
 
@@ -122,7 +127,7 @@ public class PlannerGUI extends javax.swing.JFrame {
 
         dateTF.addActionListener(this::dateTFActionPerformed);
 
-        partdurationLBL.setText("Part Duration");
+        partdurationLBL.setText("Study duration (in hours)");
 
         partdurationTF.addActionListener(this::partdurationTFActionPerformed);
 
@@ -504,6 +509,12 @@ public class PlannerGUI extends javax.swing.JFrame {
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
         study.clear();
+        count =0;
+        
+        try (FileWriter fw = new FileWriter("StudyPlan.dat", false)) {
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error clearing file: " + e);
+        }
     }//GEN-LAST:event_deleteBTNActionPerformed
 
     private void dateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateTFActionPerformed

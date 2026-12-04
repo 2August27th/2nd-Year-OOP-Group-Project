@@ -13,7 +13,8 @@ import java.time.LocalTime;
 public class StopWatch extends Planner{
     private int hour1, hour2, min1, min2;
     private String duration;
-
+    //extends from the planner class to take subject and name
+    //I was originaly just going to use int or double for the time but i found the LocalTime methods online
     public StopWatch(String subject, String name, int hour1, int hour2, int min1, int min2) {
         super(subject, name);
         this.hour1 = hour1;
@@ -60,11 +61,11 @@ public class StopWatch extends Planner{
         computeTiming();
     }
     
-    public void computeTiming(){
+    public void computeTiming(){ 
         LocalTime myTime = LocalTime.of(hour2, min2);
         LocalTime diff = myTime.minusHours(hour1).minusMinutes(min1);
         duration = diff.getHour() + " hour(s) and " + diff.getMinute() + " minute(s)";
-    }
+    }//using LocalTime we can take one time from another to find the duration of study
     @Override
     public String printDetails(){
         return super.printDetails() + "The duration of the study session was:"+ duration;

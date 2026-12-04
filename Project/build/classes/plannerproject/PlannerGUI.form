@@ -285,6 +285,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="stopwatchRB">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroup1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Stop Watch"/>
       </Properties>
       <Events>
@@ -293,6 +296,9 @@
     </Component>
     <Component class="javax.swing.JRadioButton" name="totaldurationRB">
       <Properties>
+        <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
+          <ComponentRef name="buttonGroup1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Total Duration"/>
       </Properties>
       <Events>
@@ -318,7 +324,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="partdurationLBL">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Part Duration"/>
+        <Property name="text" type="java.lang.String" value="Study duration (in hours)"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="partdurationTF">

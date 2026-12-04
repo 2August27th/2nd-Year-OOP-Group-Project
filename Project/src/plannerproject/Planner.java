@@ -11,7 +11,7 @@ package plannerproject;
 public class Planner {
     protected String subject;
     protected String name;
-    
+    //making the variables that will be used with the other classes
 
     public Planner(String subject, String name) {
         this.subject = subject;
@@ -29,9 +29,6 @@ public class Planner {
         this.name = name;
     }
 
-
-
-
     public String getSubject() {
         return subject;
     }
@@ -41,7 +38,7 @@ public class Planner {
         return name;
     }
 
-    public String printDetails(){
+    public String printDetails(){//making the method to display information
         return "Study session details: "  + "student name is " + name + ", the subject is " + subject;
     }
 }
