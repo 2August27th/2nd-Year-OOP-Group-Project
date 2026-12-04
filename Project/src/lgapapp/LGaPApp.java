@@ -15,6 +15,8 @@ public class LGaPApp {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        
+        //display lgap gui
         LGaPUI ui = new LGaPUI();
         
         ui.setVisible(true);

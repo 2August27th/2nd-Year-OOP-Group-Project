@@ -9,6 +9,8 @@ package lgapapp;
  * @author StanleyU
  */
 public interface Progress{
+    //our interface used to save goals & update them
+    
     public String getProgress();
 
     public void setProgress(String progress);

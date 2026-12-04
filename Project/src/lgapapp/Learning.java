@@ -9,11 +9,12 @@ package lgapapp;
  * @author StanleyU
  */
 public class Learning extends Goal implements Progress{
+//Leaning inherits from goal and implements the progress interface
 
     protected String progress;
 
     public Learning(String goals, String progress){
-        super(goals);
+        super(goals); //Call the parent class constructor
         this.progress = progress;
     }
 
@@ -30,6 +31,7 @@ public class Learning extends Goal implements Progress{
         this.progress = progress;
     }
 
+    //how our code is outputed to the text area
     @Override
     public String getDetails(){
         return "My Goal: "+goals+"\nProgress: "+progress;

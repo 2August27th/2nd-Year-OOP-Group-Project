@@ -8,8 +8,11 @@ package lgapapp;
  *
  * @author StanleyU
  */
+
+//goal is our parent class that stores goals
+
 public class Goal{
-    protected String goals;
+    protected String goals; //protected String goals can be accessed by the child class
 
     public Goal(String goals){
         this.goals = goals;
