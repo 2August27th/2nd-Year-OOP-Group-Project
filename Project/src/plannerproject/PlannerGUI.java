@@ -7,6 +7,7 @@ package plannerproject;
 
 import homepage.HomePageGUI;
 import assignmentmanager.AssignmentMenu;
+import java.awt.Color;
 import lgapapp.LGaPUI;
 
 import java.io.BufferedReader;
@@ -35,6 +36,7 @@ public class PlannerGUI extends javax.swing.JFrame {
      */
     public PlannerGUI() {
         initComponents();
+        this.getContentPane().setBackground(Color.red);
         topicLBL.setVisible(false);
         topicTF.setVisible(false);
         partdurationLBL.setVisible(false);

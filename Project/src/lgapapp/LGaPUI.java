@@ -11,6 +11,8 @@ package lgapapp;
  *
  * @author StanleyU
  */
+import homepage.HomePageGUI;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.io.IOException;
 import javax.swing.*;
@@ -23,6 +25,7 @@ public class LGaPUI extends javax.swing.JFrame {
      */
     public LGaPUI() {
         initComponents();
+        this.getContentPane().setBackground(Color.red);
         setTitle("Learning Goals and Progress");
         setLocationRelativeTo(null);
         goalTa.setEditable(false);
@@ -241,6 +244,11 @@ public class LGaPUI extends javax.swing.JFrame {
         // saveGoals();
         // new HomepageUI().setVisible(true);
         // dispose();
+        new HomePageGUI().setVisible(true);
+        
+        this.setVisible(false);
+        System.out.println("closed");
+        this.dispose();
     }//GEN-LAST:event_homeButtActionPerformed
 
     private void searchButtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchButtActionPerformed

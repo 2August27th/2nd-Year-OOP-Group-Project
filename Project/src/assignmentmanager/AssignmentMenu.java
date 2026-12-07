@@ -5,6 +5,8 @@
  */
 package assignmentmanager;
 
+import java.awt.Color;
+
 /**
  *
  * @author Alex Sharma
@@ -18,6 +20,7 @@ public class AssignmentMenu extends javax.swing.JFrame {
      */
     public AssignmentMenu() {
         initComponents();
+        this.getContentPane().setBackground(Color.red);
     }
 
     /**
